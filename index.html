@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ECONNEWS | Economics Meets Finance</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">
+            ECON<span>NEWS</span>
+        </div>
+
+        <nav>
+
+            <a href="#">Home</a>
+
+            <a href="#markets">Markets</a>
+
+            <a href="/stock">Stock Analysis</a>
+
+            <a href="#news">Financial News</a>
+
+            <a href="#learning">Learning</a>
+
+            <a href="#challenge">Quiz</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">
+                FINANCIAL NEWS MEETS ECONOMICS
+            </p>
+
+            <h1>
+                Understand Economics<br>
+                Through the World Around You.
+            </h1>
+
+            <p class="hero-description">
+
+                Explore Indian financial markets,
+                understand economic developments
+                and connect real-world events
+                with your CBSE Economics syllabus.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#news" class="primary-btn">
+                    Explore Financial News
+                </a>
+
+                <a href="#markets" class="secondary-btn">
+                    Explore Markets
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MARKET DASHBOARD -->
+
+    <section class="container" id="markets">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Indian Market Overview</h2>
+
+                <p>
+                    Explore India's financial markets.
+                </p>
+
+            </div>
+
+            <span class="sample-label">
+                MARKET DATA
+            </span>
+
+        </div>
+
+
+        <div class="market-grid">
+
+    {% for item in market_data %}
+
+    <div class="market-card">
+
+        <h3>{{ item.name }}</h3>
+
+        <h2>{{ item.value }}</h2>
+
+        <p class="{{ item.status }}">
+
+            {{ item.change }}
+
+        </p>
+
+        <small>
+            Data date: {{ item.as_of }}
+        </small>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<p class="market-disclaimer">
+
+    Market information is obtained through Yahoo Finance.
+    Data may be delayed and is not guaranteed to be real-time.
+
+</p>
+
+        </div>
+
+    </section>
+    <!-- TOP GAINERS AND LOSERS -->
+
+<section class="container movers-section">
+
+    <h2>Stock Market Movers</h2>
+
+    <p class="section-description">
+
+        Discover which companies are performing
+        well and which are experiencing declines.
+
+    </p>
+
+
+    <div class="movers-grid">
+
+
+        <!-- TOP GAINERS -->
+
+        <div class="mover-card">
+
+            <h3 class="gainer-heading">
+                Top Gainers
+            </h3>
+
+            <p class="mover-subtitle">
+                Highest percentage gains in our watchlist
+            </p>
+
+
+            {% for stock in gainers %}
+
+            <div class="stock-row">
+
+                <div>
+
+                    <strong>{{ stock.name }}</strong>
+
+                    <small>{{ stock.symbol }}</small>
+
+                </div>
+
+                <div class="stock-value">
+
+                    <strong>{{ stock.price }}</strong>
+
+                    <span class="positive">
+
+                        ↑ {{ stock.change }}%
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <p>Market data unavailable.</p>
+
+            {% endfor %}
+
+
+        </div>
+
+
+
+        <!-- TOP LOSERS -->
+
+        <div class="mover-card">
+
+            <h3 class="loser-heading">
+                Top Losers
+            </h3>
+
+            <p class="mover-subtitle">
+                Highest percentage losses in our watchlist
+            </p>
+
+
+            {% for stock in losers %}
+
+            <div class="stock-row">
+
+                <div>
+
+                    <strong>{{ stock.name }}</strong>
+
+                    <small>{{ stock.symbol }}</small>
+
+                </div>
+
+                <div class="stock-value">
+
+                    <strong>{{ stock.price }}</strong>
+
+                    <span class="negative">
+
+                        ↓ {{ stock.change|abs }}%
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <p>Market data unavailable.</p>
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+    <p class="market-disclaimer">
+
+        Rankings are based on the selected company watchlist
+        and latest available daily closing prices.
+        They do not represent all NSE-listed companies.
+
+    </p>
+
+</section>
+
+<!-- STOCK ANALYSIS -->
+
+<section class="container">
+
+    <h2>Explore Indian Companies</h2>
+
+    <p class="section-description">
+
+        Search and analyse the historical performance
+        of selected Indian companies.
+
+    </p>
+
+    <a href="/stock" class="primary-btn">
+
+        Explore Stock Analysis →
+
+    </a>
+
+</section>
+
+
+    <!-- FINANCIAL NEWS -->
+
+  <section class="container news-section" id="news">
+
+    <h2>Financial News</h2>
+
+    <p class="section-description">
+        Stay updated with the latest financial developments
+        and discover the economics behind real-world events.
+    </p>
+
+    <div class="news-home-card">
+
+        <div>
+            <h3>Explore the Latest Financial News</h3>
+
+            <p>
+                Read updates about the Indian economy, RBI,
+                stock markets, government policies and companies.
+                Understand how these developments connect with
+                your Class 11 and Class 12 Economics syllabus.
+            </p>
+        </div>
+
+        <a href="/news" class="news-button">
+            Explore All News →
+        </a>
+
+    </div>
+
+</section>
+
+
+    <!-- ECONOMICS BEHIND THE NEWS -->
+
+    <section class="container economics-section" id="economics">
+
+        <h2>Economics Behind the News</h2>
+
+        <p class="section-description">
+
+            Connect financial developments
+            with your CBSE Economics syllabus.
+
+        </p>
+
+
+        <div class="economics-card">
+
+            <span class="category">
+                CLASS 12 | MONEY AND BANKING
+            </span>
+
+            <h3>
+                How Does RBI's Repo Rate Affect the Economy?
+            </h3>
+
+            <p>
+
+                When RBI increases its policy repo rate,
+                borrowing costs may rise.
+                This can influence consumption,
+                investment and inflation.
+
+            </p>
+
+            <div class="concept-tags">
+
+                <span>Monetary Policy</span>
+
+                <span>Repo Rate</span>
+
+                <span>Credit Control</span>
+
+                <span>Inflation</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLASS 11 AND CLASS 12 -->
+
+    <section class="container" id="learning">
+
+        <h2>Learn Economics</h2>
+
+        <p class="section-description">
+
+            Choose your class and explore Economics
+            through real-world financial events.
+
+        </p>
+
+
+        <div class="learning-grid">
+
+
+            <div class="learning-card">
+
+                <h3>CLASS 11</h3>
+
+                <p>
+                    Statistics for Economics and
+                    Introductory Microeconomics.
+                </p>
+
+                <a href="#">
+                    Explore Class 11 →
+                </a>
+
+            </div>
+
+
+            <div class="learning-card">
+
+                <h3>CLASS 12</h3>
+
+                <p>
+                    Introductory Macroeconomics and
+                    Indian Economic Development.
+                </p>
+
+                <a href="#">
+                    Explore Class 12 →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- DAILY ECONOMIC CHALLENGE -->
+
+    <section class="challenge" id="challenge">
+
+        <h2>Today's Economic Challenge</h2>
+
+        <p>
+
+            If RBI increases the repo rate,
+            what is the likely effect on borrowing costs?
+
+        </p>
+
+
+        <button onclick="checkAnswer('correct')">
+
+            They may increase
+
+        </button>
+
+
+        <button onclick="checkAnswer('wrong')">
+
+            They must decrease
+
+        </button>
+
+
+        <p id="result"></p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>ECONNEWS</h2>
+
+        <p>
+            Where Financial News Meets Economic Learning.
+        </p>
+
+        <p>
+            Educational platform for CBSE Class 11 and 12.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+
+</body>
+
+</html>
